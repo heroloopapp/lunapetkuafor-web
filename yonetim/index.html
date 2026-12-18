@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Luna Yönetim">
+<title>Yönetici Girişi | Luna Petshop &amp; Pet Kuaför</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky top bar + tab strip, one working column; tables scroll inside their own box on phones */
+:root{
+  --bg:#ffffff; --panel:#f5f5f4; --line:#e4e4e2; --ink:#121212; --muted:#6a6a66; --accent:#121212; --on-accent:#ffffff;
+  --good:#1f7a4d; --good-bg:#e5f3ea; --bad:#b4372b; --bad-bg:#fbe9e6; --warn:#8a5a00; --warn-bg:#fdf1d8;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141413; --panel:#1e1e1c; --line:#33332f; --ink:#f1f1ee; --muted:#a4a49e; --accent:#f1f1ee; --on-accent:#141413;
+  --good:#6fd29a; --good-bg:#183324; --bad:#f08b7f; --bad-bg:#3a1d19; --warn:#f0c46a; --warn-bg:#36290f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141413; --panel:#1e1e1c; --line:#33332f; --ink:#f1f1ee; --muted:#a4a49e; --accent:#f1f1ee; --on-accent:#141413;
+  --good:#6fd29a; --good-bg:#183324; --bad:#f08b7f; --bad-bg:#3a1d19; --warn:#f0c46a; --warn-bg:#36290f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font:800 1.5rem/1 var(--display);letter-spacing:.08em}
+.brand small{display:block;font:600 .62rem var(--body);letter-spacing:.1em;color:var(--muted);margin-top:3px}
+.who{margin-left:auto;color:var(--muted);font-size:.9rem;display:flex;align-items:center;gap:8px}
+.who img{width:26px;height:26px;border-radius:50%}
+nav{display:flex;gap:4px;overflow-x:auto;padding-block:0 8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;padding:7px 14px;border-radius:999px}
+nav a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{padding-block:22px 60px}
+h1,h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.35rem}
+.bar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bar .sp{flex:1}
+.note{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.status{padding:10px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--panel);border-radius:16px;padding:16px}
+.kpi span{display:block;color:var(--muted);font-size:.85rem}
+.kpi b{display:block;font:800 1.9rem/1.1 var(--display);font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi small{color:var(--muted)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.box h2{margin-bottom:12px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font:500 11px var(--body)}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:.85rem;margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600}
+.pill.in{background:var(--good-bg);color:var(--good)}.pill.out{background:var(--bad-bg);color:var(--bad)}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.btn{font:600 .95rem var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:5px 11px;font-size:.85rem}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+form.edit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:var(--panel);border-radius:16px;padding:16px;margin-bottom:16px}
+form.edit label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:600;min-width:0}
+form.edit .w2{grid-column:span 2}form.edit .w4{grid-column:1/-1}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0}
+form.edit .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters select,.filters input{width:auto}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:var(--on-accent);padding:10px 18px;border-radius:999px;font-weight:600;z-index:20}
+dl.info{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:0;margin:0}
+dl.info dt,dl.info dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+dl.info dt{color:var(--muted);font-weight:600}
+dl.info dd{overflow-wrap:anywhere}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.links a{display:block;padding:14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-weight:600}
+.links a small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:.92rem}
+.rank .track{grid-column:1/-1;height:6px;border-radius:6px;background:var(--panel);overflow:hidden}
+.rank .track i{display:block;height:100%;background:var(--ink)}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}form.edit{grid-template-columns:repeat(2,minmax(0,1fr))}.links{grid-template-columns:1fr}}
+@media (max-width:420px){form.edit{grid-template-columns:1fr}form.edit .w2{grid-column:auto}}
+
+.badge{display:inline-block;min-width:20px;text-align:center;background:var(--bad);color:#fff;border-radius:999px;font-size:.72rem;font-weight:700;padding:1px 7px;margin-left:6px;line-height:1.5}
+nav a[aria-current="page"] .badge{background:var(--on-accent);color:var(--accent)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;min-width:0}
+.card.hot{border-color:var(--ink);border-width:2px}
+.card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-top b{font-size:1.05rem}
+.card-top .sp{flex:1}
+.meta{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.card p{margin:2px 0 0;overflow-wrap:anywhere}
+.card .acts{justify-content:flex-start;margin-top:6px}
+.card select{width:auto}
+.pill.st-yeni{background:var(--warn-bg);color:var(--warn)}
+.pill.st-ok{background:var(--good-bg);color:var(--good)}
+.pill.st-mid{background:var(--panel);color:var(--ink)}
+.pill.st-off{background:var(--panel);color:var(--muted)}
+.pill.due{background:var(--bad-bg);color:var(--bad)}
+.kpi small a{color:var(--muted)}
+.empty-box{padding:28px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+@media (max-width:820px){
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  #tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);margin:0;
+    padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));gap:2px}
+  #tabs a{flex:0 0 auto;min-height:46px;display:flex;align-items:center;padding:8px 12px;font-size:.9rem}
+  form.edit{grid-template-columns:1fr}form.edit .w2,form.edit .w4{grid-column:auto}
+  .btn{min-height:44px}.btn.small{min-height:40px;padding:7px 13px}
+  input,select,textarea{min-height:44px;font-size:16px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  h1{font-size:1.7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.lcard{width:100%;max-width:380px;display:grid;gap:14px}
+.lcard .brand{margin-bottom:10px}
+.lcard label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.lcard .btn{padding:12px 16px;font-size:1rem}
+.lerr{background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:.92rem}
+.lnote{color:var(--muted);font-size:.85rem;margin:0}
+.lnote a{color:var(--muted)}
+#who button{margin-left:6px}
+</style>
+
+
+
+</head>
+<body>
+<div id="login">
+  <form class="lcard" id="login-form" autocomplete="on">
+    <div class="brand">LUNA<small>YÖNETİCİ GİRİŞİ</small></div>
+    <label>Kullanıcı adı<input id="l-id" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false"></label>
+    <label>Şifre<input id="l-pw" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+    <div class="lerr" id="l-err" hidden></div>
+    <button class="btn" type="submit" id="l-btn">Giriş yap</button>
+    <p class="lnote"><a href="/">Siteye dön</a></p>
+  </form>
+</div>
+<div id="app" hidden>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">LUNA<small>YÖNETİM PANELİ</small></div>
+      <div class="who" id="who"></div>
+    </div>
+    <nav id="tabs">
+      <a href="#ozet">Özet</a>
+      <a href="#randevular">Randevular<span class="badge" id="rv-badge" hidden></span></a>
+      <a href="#islemler">Kasa</a>
+      <a href="#musteriler">Müşteriler</a>
+      <a href="#fiyatlar">Fiyatlar</a>
+      <a href="#reklamlar">Reklamlar</a>
+      <a href="#site">Site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="status" class="status" hidden></div>
+
+  <!-- ÖZET -->
+  <section id="v-ozet" data-view>
+    <div class="bar">
+      <div><h1>Özet</h1><p class="note">Seçtiğiniz ayın gelir, gider ve reklam sonuçları.</p></div>
+      <div class="sp"></div>
+      <label class="filters">Ay <input type="month" id="ozet-ay"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Gelir</span><b id="k-gelir">0 ₺</b><small id="k-gelir-n">0 işlem</small></div>
+      <div class="kpi"><span>Gider</span><b id="k-gider">0 ₺</b><small id="k-gider-n">0 kayıt</small></div>
+      <div class="kpi"><span>Net</span><b id="k-net">0 ₺</b><small>Gelir eksi gider</small></div>
+      <div class="kpi"><span>Reklam harcaması</span><b id="k-reklam">0 ₺</b><small id="k-reklam-n">Gelen mesaj/arama: 0</small></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Bugünkü randevu talebi</span><b id="k-rv-bugun">0</b><small>Siteden gelen</small></div>
+      <div class="kpi"><span>Bekleyen talep</span><b id="k-rv-bekleyen">0</b><small><a href="#randevular">Randevulara git</a></small></div>
+      <div class="kpi"><span>Geçen aya göre gelir</span><b id="k-degisim">—</b><small id="k-degisim-n">Karşılaştırma için veri yok</small></div>
+      <div class="kpi"><span>Bakım zamanı gelen</span><b id="k-bakim">0</b><small><a href="#musteriler">Müşterilere git</a></small></div>
+    </div>
+    <div class="grid2">
+      <div class="box chart"><h2>Son 6 ay</h2><div id="chart"></div>
+        <div class="legend"><span><i style="background:var(--good)"></i>Gelir</span><span><i style="background:var(--bad)"></i>Gider</span></div></div>
+      <div class="box"><h2>Bu ayın hizmetleri</h2><ul class="rank" id="rank"></ul></div>
+    </div>
+    <div class="box" style="margin-top:16px"><h2>Müşteriler nereden geldi</h2><p class="note" style="margin:-4px 0 12px">Bu ayki gelir kayıtlarındaki “Kaynak” alanına göre.</p><ul class="rank" id="src-rank"></ul></div>
+  </section>
+
+  <!-- RANDEVULAR -->
+  <section id="v-randevular" data-view hidden>
+    <div class="bar">
+      <div><h1>Randevular</h1><p class="note">Sitedeki randevu formundan gelen talepler. Arayıp konuştukça durumunu güncelleyin; müşteri gelince “İşleme çevir” ile kasaya ekleyin.</p></div>
+      <div class="sp"></div>
+      <select id="rv-filter" aria-label="Duruma göre süz"><option value="acik">Açık talepler</option><option value="Yeni">Yeni</option><option value="Arandı">Arandı</option><option value="Onaylandı">Onaylandı</option><option value="Geldi">Geldi</option><option value="İptal">İptal</option><option value="hepsi">Tümü</option></select>
+    </div>
+    <div class="cards" id="rv-list"></div>
+  </section>
+
+  <!-- İŞLEMLER -->
+  <section id="v-islemler" data-view hidden>
+    <div class="bar">
+      <div><h1>Kasa ve işlemler</h1><p class="note">Her bakım, satış ve gideri buraya girin. Özet sayfası bu kayıtlardan hesaplanır.</p></div>
+      <div class="sp"></div>
+      <button class="btn" id="tx-new">Yeni kayıt ekle</button>
+    </div>
+    <form class="edit" id="tx-form" hidden>
+      <label>Tür<select id="tx-type"><option value="gelir">Gelir</option><option value="gider">Gider</option></select></label>
+      <label>Tarih<input type="date" id="tx-date" required></label>
+      <label class="w2">Hizmet / kalem<input id="tx-service" list="svc-list" required placeholder="ör. Köpek tıraşı, Kira, Mama alımı"></label>
+      <label>Müşteri<input id="tx-customer" placeholder="Ad soyad"></label>
+      <label>Telefon<input id="tx-phone" type="tel" inputmode="tel"></label>
+      <label>Dostu (tür, ırk, ad)<input id="tx-pet" placeholder="ör. Köpek, Poodle, Pamuk"></label>
+      <label>Tutar (₺)<input id="tx-amount" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+      <label>Ödeme<select id="tx-method"><option>Nakit</option><option>Kart</option><option>Havale/EFT</option><option>Diğer</option></select></label>
+      <label class="w2">Kaynak (müşteri nereden geldi?)<select id="tx-source"><option value="">Bilinmiyor</option><option>Google</option><option>Google reklamı</option><option>Instagram</option><option>Instagram reklamı</option><option>Web sitesi</option><option>Tavsiye</option><option>Yoldan geçerken</option><option>Eski müşteri</option></select></label>
+      <label class="w4">Not<input id="tx-note"></label>
+      <div class="row"><button class="btn" type="submit" id="tx-save">Kaydet</button><button class="btn ghost" type="button" id="tx-cancel">Vazgeç</button></div>
+    </form>
+    <div class="bar" style="margin-bottom:12px">
+      <div class="filters">
+        <input type="month" id="tx-ay" aria-label="Ay">
+        <select id="tx-filter" aria-label="Tür"><option value="">Tümü</option><option value="gelir">Gelir</option><option value="gider">Gider</option></select>
+        <input type="search" id="tx-search" placeholder="Müşteri, dostu veya hizmet ara" aria-label="Ara">
+      </div>
+      <div class="sp"></div>
+      <button class="btn ghost" id="tx-export">Excel için indir (CSV)</button>
+    </div>
+    <div class="tablebox"><table>
+      <thead><tr><th>Tarih</th><th>Tür</th><th>Hizmet / kalem</th><th>Müşteri ve dostu</th><th>Ödeme</th><th class="num">Tutar</th><th></th></tr></thead>
+      <tbody id="tx-body"></tbody>
+    </table></div>
+  </section>
+
+  <!-- MÜŞTERİLER -->
+  <section id="v-musteriler" data-view hidden>
+    <div class="bar">
+      <div><h1>Müşteriler</h1><p class="note">Kasa kayıtlarından otomatik oluşur. Son bakımının üzerinden 5 haftadan fazla geçenler en üstte; tek dokunuşla WhatsApp hatırlatması gönderebilirsiniz.</p></div>
+      <div class="sp"></div>
+      <input type="search" id="mus-search" placeholder="Ad, telefon veya dostu ara" aria-label="Müşteri ara">
+    </div>
+    <div class="cards" id="mus-list"></div>
+  </section>
+
+  <!-- FİYATLAR -->
+  <section id="v-fiyatlar" data-view hidden>
+    <div class="bar">
+      <div><h1>Fiyat listesi</h1><p class="note">Hizmet fiyatlarınız. İşlem eklerken hizmet adı yazınca fiyat otomatik gelir. Sitede fiyatlar gösterilmiyor, müşteriler WhatsApp’tan soruyor.</p></div>
+      <div class="sp"></div>
+      <button class="btn" id="svc-new">Hizmet ekle</button>
+    </div>
+    <form class="edit" id="svc-form" hidden>
+      <label class="w2">Hizmet adı<input id="svc-name" required></label>
+      <label>Kategori<select id="svc-cat"><option>Köpek bakımı</option><option>Kedi bakımı</option><option>Pet otel</option><option>Alo Mama</option><option>Diğer</option></select></label>
+      <label>Süre<input id="svc-duration" placeholder="ör. 2 saat"></label>
+      <label>En düşük fiyat (₺)<input id="svc-min" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>En yüksek fiyat (₺)<input id="svc-max" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label class="w2">Not<input id="svc-note" placeholder="ör. Büyük ırklarda fiyat artar"></label>
+      <div class="row"><button class="btn" type="submit">Kaydet</button><button class="btn ghost" type="button" id="svc-cancel">Vazgeç</button></div>
+    </form>
+    <div class="tablebox"><table>
+      <thead><tr><th>Hizmet</th><th>Kategori</th><th>Süre</th><th class="num">Fiyat</th><th>Not</th><th></th></tr></thead>
+      <tbody id="svc-body"></tbody>
+    </table></div>
+    <datalist id="svc-list"></datalist>
+  </section>
+
+  <!-- REKLAMLAR -->
+  <section id="v-reklamlar" data-view hidden>
+    <div class="bar">
+      <div><h1>Reklamlar</h1><p class="note">Google Ads ve Instagram reklamlarınızı buraya girin. Rakamları reklam panelinden haftada bir kopyalamanız yeterli. Mesaj/arama başına maliyet otomatik hesaplanır.</p></div>
+      <div class="sp"></div>
+      <button class="btn" id="ad-new">Kampanya ekle</button>
+    </div>
+    <form class="edit" id="ad-form" hidden>
+      <label>Platform<select id="ad-platform"><option>Google Ads</option><option>Instagram</option><option>Facebook</option><option>Diğer</option></select></label>
+      <label class="w2">Kampanya adı<input id="ad-name" required placeholder="ör. Aliağa pet kuaför arama"></label>
+      <label>Durum<select id="ad-state"><option>Aktif</option><option>Duraklatıldı</option><option>Bitti</option></select></label>
+      <label>Başlangıç<input type="date" id="ad-start" required></label>
+      <label>Bitiş<input type="date" id="ad-end"></label>
+      <label>Bütçe (₺/ay)<input id="ad-budget" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Harcanan (₺)<input id="ad-spend" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Gösterim<input id="ad-impr" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Tıklama<input id="ad-clicks" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label class="w2">Gelen mesaj / arama<input id="ad-contacts" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label class="w4">Not<input id="ad-note" placeholder="ör. Anahtar kelimeler, hedef bölge"></label>
+      <div class="row"><button class="btn" type="submit">Kaydet</button><button class="btn ghost" type="button" id="ad-cancel">Vazgeç</button></div>
+    </form>
+    <div class="kpis" id="ad-kpis"></div>
+    <div class="tablebox"><table>
+      <thead><tr><th>Kampanya</th><th>Durum</th><th>Tarih</th><th class="num">Harcanan</th><th class="num">Tıklama</th><th class="num">Mesaj/arama</th><th class="num">Mesaj başı</th><th></th></tr></thead>
+      <tbody id="ad-body"></tbody>
+    </table></div>
+  </section>
+
+  <!-- SİTE -->
+  <section id="v-site" data-view hidden>
+    <div class="bar">
+      <div><h1>Site bilgileri</h1><p class="note">İşletme ve web sitesiyle ilgili tüm bilgiler ve hesaplar tek yerde.</p></div>
+      <div class="sp"></div>
+      <button class="btn ghost" id="site-edit">Düzenle</button>
+    </div>
+    <form class="edit" id="site-form" hidden></form>
+    <div class="box" style="margin-bottom:16px"><dl class="info" id="site-info"></dl></div>
+    <h2 style="margin-bottom:10px">Hızlı bağlantılar</h2>
+    <div class="links">
+      <a href="https://lunapetkuafor.com" target="_blank" rel="noopener">lunapetkuafor.com<small>Web sitesi</small></a>
+      <a href="https://console.firebase.google.com/project/luna-pet-kuafor/firestore" target="_blank" rel="noopener">Randevu formları<small>Firebase’e gelen talepler</small></a>
+      <a href="https://business.google.com/" target="_blank" rel="noopener">Google İşletme Profili<small>Yorumlar, fotoğraflar, saatler</small></a>
+      <a href="https://ads.google.com/" target="_blank" rel="noopener">Google Ads<small>Reklam sonuçları</small></a>
+      <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console<small>Google’da görünme</small></a>
+      <a href="https://www.instagram.com/lunapetkuafor/" target="_blank" rel="noopener">Instagram<small>@lunapetkuafor</small></a>
+    </div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const TL = new Intl.NumberFormat('tr-TR', {style:'currency', currency:'TRY', maximumFractionDigits:0});
+  const N = new Intl.NumberFormat('tr-TR');
+  const money = v => TL.format(Number(v) || 0);
+  const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  const thisMonth = () => today().slice(0,7);
+  const fmtDate = s => { if(!s) return ''; const [y,m,d] = s.split('-'); return d+'.'+m+'.'+y; };
+  const MONTHS = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  const el = (tag, attrs={}, ...kids) => { const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='class') e.className=v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const k of kids) e.append(k instanceof Node ? k : document.createTextNode(k ?? '')); return e; };
+
+  const state = { tx:[], svc:[], ads:[], rv:[], site:null, canWrite:true, db:null };
+  let toastT;
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2400); }
+  function status(msg){ const s=$('status'); if(!msg){s.hidden=true;return;} s.textContent=msg; s.hidden=false; }
+
+  /* ---------- routing ---------- */
+  const VIEWS = ['ozet','randevular','islemler','musteriler','fiyatlar','reklamlar','site'];
+  function route(){ const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'ozet';
+    document.querySelectorAll('[data-view]').forEach(s => s.hidden = s.id !== 'v-'+v);
+    document.querySelectorAll('#tabs a').forEach(a => { if (a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('hashchange', route); route();
+
+  $('ozet-ay').value = thisMonth(); $('tx-ay').value = thisMonth();
+
+  /* ---------- writes ---------- */
+  async function save(col, id, data){
+    if (!state.db) { toast('Kaydetmek için giriş yapmış olmanız gerekiyor'); return false; }
+    try {
+      const ref = id ? state.db.collection(col).doc(id) : state.db.collection(col).doc();
+      await ref.set({...data, updatedAt: new Date().toISOString()});
+      return true;
+    } catch(e) {
+      if (e && e.code==='permission-denied') toast('Oturumunuz kapanmış olabilir, yeniden giriş yapın');
+      else toast('Kaydedilemedi, internet bağlantınızı kontrol edin');
+      return false;
+    }
+  }
+  async function remove(col, id){ try { await state.db.collection(col).doc(id).delete(); toast('Silindi'); } catch(e){ toast('Silinemedi'); } }
+  function applyWrite(){ document.querySelectorAll('[data-write]').forEach(b=>b.disabled=!state.canWrite); ['tx-new','svc-new','ad-new','site-edit'].forEach(id=>$(id).disabled=!state.canWrite); }
+
+  // inline two-step delete (no confirm dialogs in the viewer)
+  function delBtn(col, id){
+    const b = el('button',{class:'btn ghost small','data-write':'',type:'button'},'Sil');
+    b.addEventListener('click', () => {
+      if (b.dataset.armed) { remove(col,id); return; }
+      b.dataset.armed='1'; b.textContent='Emin misiniz?'; b.className='btn danger small';
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent='Sil'; b.className='btn ghost small'; } }, 3500);
+    });
+    b.disabled = !state.canWrite; return b;
+  }
+  const editBtn = fn => { const b = el('button',{class:'btn ghost small','data-write':'',type:'button',onclick:fn},'Düzenle'); b.disabled=!state.canWrite; return b; };
+
+  /* ---------- transactions ---------- */
+  let txEdit = null;
+  function openTx(t){
+    txEdit = t ? t.id : null;
+    $('tx-type').value = t?.type || 'gelir'; $('tx-date').value = t?.date || today();
+    $('tx-service').value = t?.service || ''; $('tx-customer').value = t?.customer || ''; $('tx-phone').value = t?.phone || '';
+    $('tx-pet').value = t?.pet || ''; $('tx-amount').value = t?.amount ?? ''; $('tx-method').value = t?.method || 'Nakit';
+    $('tx-source').value = t?.source || ''; $('tx-note').value = t?.note || '';
+    $('tx-save').textContent = t ? 'Değişiklikleri kaydet' : 'Kaydet';
+    $('tx-form').hidden = false; $('tx-service').focus();
+  }
+  $('tx-new').onclick = () => openTx(null);
+  $('tx-cancel').onclick = () => { $('tx-form').hidden = true; pendingRv = null; };
+  $('tx-service').addEventListener('change', () => {
+    if ($('tx-amount').value) return;
+    const s = state.svc.find(x => x.name.toLocaleLowerCase('tr') === $('tx-service').value.trim().toLocaleLowerCase('tr'));
+    if (s && (s.min || s.max)) $('tx-amount').value = s.min || s.max;
+  });
+  $('tx-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = { type:$('tx-type').value, date:$('tx-date').value, service:$('tx-service').value.trim(), customer:$('tx-customer').value.trim(),
+      phone:$('tx-phone').value.trim(), pet:$('tx-pet').value.trim(), amount:Number($('tx-amount').value)||0, method:$('tx-method').value,
+      source:$('tx-source').value, note:$('tx-note').value.trim() };
+    if (await save('transactions', txEdit, data)) {
+      $('tx-form').hidden = true; toast(txEdit ? 'Kayıt güncellendi' : 'Kayıt eklendi');
+      if (pendingRv) { setRvStatus(pendingRv, 'Geldi'); pendingRv = null; }
+    }
+  });
+  function filteredTx(){
+    const m = $('tx-ay').value, f = $('tx-filter').value, q = $('tx-search').value.trim().toLocaleLowerCase('tr');
+    return state.tx.filter(t => (!m || (t.date||'').startsWith(m)) && (!f || t.type===f) &&
+      (!q || [t.customer,t.pet,t.service,t.phone,t.note].join(' ').toLocaleLowerCase('tr').includes(q)))
+      .sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  }
+  function renderTx(){
+    const body = $('tx-body'); body.replaceChildren();
+    const rows = filteredTx();
+    if (!rows.length) { body.append(el('tr',{},el('td',{colspan:'7',class:'empty'}, state.tx.length ? 'Bu filtreye uyan kayıt yok.' : 'Henüz kayıt yok. İlk bakımı veya satışı “Yeni kayıt ekle” ile girin.'))); return; }
+    let total = 0;
+    for (const t of rows) {
+      total += t.type==='gider' ? -t.amount : t.amount;
+      body.append(el('tr',{},
+        el('td',{}, fmtDate(t.date)),
+        el('td',{}, el('span',{class:'pill '+(t.type==='gider'?'out':'in')}, t.type==='gider'?'Gider':'Gelir')),
+        el('td',{}, t.service, t.note ? el('div',{style:'color:var(--muted);font-size:.85rem'}, t.note) : ''),
+        el('td',{}, t.customer || '', t.pet ? el('div',{style:'color:var(--muted);font-size:.85rem'}, t.pet) : '', t.phone ? el('div',{style:'color:var(--muted);font-size:.85rem'}, t.phone) : ''),
+        el('td',{}, t.method || '', t.source ? el('div',{style:'color:var(--muted);font-size:.85rem'}, t.source) : ''),
+        el('td',{class:'num '+(t.type==='gider'?'neg':'')}, (t.type==='gider'?'−':'')+money(t.amount)),
+        el('td',{}, el('div',{class:'acts'}, editBtn(()=>openTx(t)), delBtn('transactions', t.id)))
+      ));
+    }
+    body.append(el('tr',{}, el('td',{colspan:'5',style:'font-weight:700'}, 'Toplam (net)'), el('td',{class:'num '+(total<0?'neg':'pos'),style:'font-weight:700'}, money(total)), el('td')));
+  }
+  ['tx-ay','tx-filter','tx-search'].forEach(id => $(id).addEventListener('input', renderTx));
+
+  /* CSV export via downloads capability */
+  $('tx-export').addEventListener('click', async () => {
+    const rows = filteredTx();
+    const esc = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+    const csv = '﻿' + ['Tarih;Tür;Hizmet;Müşteri;Telefon;Dostu;Ödeme;Kaynak;Tutar;Not']
+      .concat(rows.map(t => [fmtDate(t.date), t.type, t.service, t.customer, t.phone, t.pet, t.method, t.source, String(t.amount).replace('.',','), t.note].map(esc).join(';'))).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    a.download = 'luna-islemler-' + ($('tx-ay').value || 'tum') + '.csv';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  /* ---------- services ---------- */
+  let svcEdit = null;
+  function openSvc(s){
+    svcEdit = s ? s.id : null;
+    $('svc-name').value = s?.name || ''; $('svc-cat').value = s?.category || 'Köpek bakımı'; $('svc-duration').value = s?.duration || '';
+    $('svc-min').value = s?.min ?? ''; $('svc-max').value = s?.max ?? ''; $('svc-note').value = s?.note || '';
+    $('svc-form').hidden = false; $('svc-name').focus();
+  }
+  $('svc-new').onclick = () => openSvc(null);
+  $('svc-cancel').onclick = () => { $('svc-form').hidden = true; };
+  $('svc-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const num = v => v === '' ? null : Number(v);
+    const data = { name:$('svc-name').value.trim(), category:$('svc-cat').value, duration:$('svc-duration').value.trim(),
+      min:num($('svc-min').value), max:num($('svc-max').value), note:$('svc-note').value.trim(),
+      order: svcEdit ? (state.svc.find(s=>s.id===svcEdit)?.order ?? 99) : (state.svc.length + 1) };
+    if (await save('services', svcEdit, data)) { $('svc-form').hidden = true; toast('Fiyat listesi güncellendi'); }
+  });
+  function priceText(s){ if (s.min==null && s.max==null) return 'Fiyat girilmedi'; if (s.min!=null && s.max!=null && s.max!==s.min) return money(s.min)+' – '+money(s.max); return money(s.min ?? s.max); }
+  function renderSvc(){
+    const body = $('svc-body'); body.replaceChildren();
+    const dl = $('svc-list'); dl.replaceChildren();
+    const rows = [...state.svc].sort((a,b) => (a.order??99)-(b.order??99) || a.name.localeCompare(b.name,'tr'));
+    if (!rows.length) body.append(el('tr',{},el('td',{colspan:'6',class:'empty'},'Henüz hizmet yok. “Hizmet ekle” ile fiyat listenizi oluşturun.')));
+    for (const s of rows) {
+      dl.append(el('option',{value:s.name}));
+      body.append(el('tr',{},
+        el('td',{style:'font-weight:600'}, s.name), el('td',{}, s.category||''), el('td',{}, s.duration||''),
+        el('td',{class:'num', style: (s.min==null&&s.max==null)?'color:var(--warn)':''}, priceText(s)),
+        el('td',{style:'color:var(--muted)'}, s.note||''),
+        el('td',{}, el('div',{class:'acts'}, editBtn(()=>openSvc(s)), delBtn('services', s.id)))));
+    }
+  }
+
+  /* ---------- ads ---------- */
+  let adEdit = null;
+  const AD_F = {platform:'ad-platform',name:'ad-name',state:'ad-state',start:'ad-start',end:'ad-end',budget:'ad-budget',spend:'ad-spend',impressions:'ad-impr',clicks:'ad-clicks',contacts:'ad-contacts',note:'ad-note'};
+  const AD_NUM = ['budget','spend','impressions','clicks','contacts'];
+  function openAd(a){
+    adEdit = a ? a.id : null;
+    for (const [k,id] of Object.entries(AD_F)) $(id).value = a?.[k] ?? (k==='start'?today():k==='platform'?'Google Ads':k==='state'?'Aktif':'');
+    $('ad-form').hidden = false; $('ad-name').focus();
+  }
+  $('ad-new').onclick = () => openAd(null);
+  $('ad-cancel').onclick = () => { $('ad-form').hidden = true; };
+  $('ad-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {}; for (const [k,id] of Object.entries(AD_F)) { const v = $(id).value.trim(); data[k] = AD_NUM.includes(k) ? (v===''?0:Number(v)) : v; }
+    if (await save('ads', adEdit, data)) { $('ad-form').hidden = true; toast('Kampanya kaydedildi'); }
+  });
+  function renderAds(){
+    const body = $('ad-body'); body.replaceChildren();
+    const rows = [...state.ads].sort((a,b)=>(b.start||'').localeCompare(a.start||''));
+    const sum = k => rows.reduce((s,a)=>s+(Number(a[k])||0),0);
+    const sp = sum('spend'), cl = sum('clicks'), ct = sum('contacts');
+    const k = $('ad-kpis'); k.replaceChildren(
+      kpi('Toplam harcama', money(sp), rows.length+' kampanya'),
+      kpi('Tıklama', N.format(cl), cl ? 'Tıklama başı '+money(sp/cl) : 'Henüz tıklama yok'),
+      kpi('Mesaj / arama', N.format(ct), cl ? 'Tıklayanların %'+N.format(Math.round(ct/cl*100))+'’i yazdı' : ''),
+      kpi('Mesaj başı maliyet', ct ? money(sp/ct) : '—', 'Düşük olması iyi'));
+    if (!rows.length) { body.append(el('tr',{},el('td',{colspan:'8',class:'empty'},'Henüz kampanya yok. Reklam başlattığınızda “Kampanya ekle” ile girin.'))); return; }
+    for (const a of rows) {
+      const pill = a.state==='Aktif' ? 'in' : a.state==='Bitti' ? '' : 'out';
+      body.append(el('tr',{},
+        el('td',{}, el('div',{style:'font-weight:600'}, a.name), el('div',{style:'color:var(--muted);font-size:.85rem'}, a.platform + (a.budget?' · bütçe '+money(a.budget)+'/ay':''))),
+        el('td',{}, el('span',{class:'pill '+pill, style: pill?'':'background:var(--panel);color:var(--muted)'}, a.state||'')),
+        el('td',{style:'white-space:nowrap'}, fmtDate(a.start) + (a.end?' – '+fmtDate(a.end):'')),
+        el('td',{class:'num'}, money(a.spend)), el('td',{class:'num'}, N.format(a.clicks||0)), el('td',{class:'num'}, N.format(a.contacts||0)),
+        el('td',{class:'num'}, a.contacts ? money(a.spend/a.contacts) : '—'),
+        el('td',{}, el('div',{class:'acts'}, editBtn(()=>openAd(a)), delBtn('ads', a.id)))));
+    }
+  }
+  function kpi(label, val, sub){ return el('div',{class:'kpi'}, el('span',{},label), el('b',{},val), el('small',{},sub||'')); }
+
+  /* ---------- site info ---------- */
+  const SITE_F = [
+    ['businessName','İşletme adı'],['owner','İşletme sahibi'],['phone','Telefon / WhatsApp'],['address','Adres'],['hours','Çalışma saatleri'],
+    ['domain','Alan adı'],['domainRenewal','Alan adı yenileme tarihi'],['registrar','Alan adının alındığı yer'],['hosting','Site barındırma'],
+    ['instagram','Instagram'],['googleRating','Google puanı'],['notes','Notlar']];
+  function renderSite(){
+    const s = state.site || {}; const dl = $('site-info'); dl.replaceChildren();
+    for (const [k,label] of SITE_F) { dl.append(el('dt',{},label), el('dd',{}, s[k] ? String(s[k]) : '—')); }
+  }
+  $('site-edit').onclick = () => {
+    const f = $('site-form'); f.replaceChildren();
+    const s = state.site || {};
+    for (const [k,label] of SITE_F) { const inp = el('input',{id:'site-'+k}); inp.value = s[k] || ''; f.append(el('label',{class:k==='address'||k==='notes'||k==='hours'?'w4':'w2'}, label, inp)); }
+    f.append(el('div',{class:'row'}, el('button',{class:'btn',type:'submit'},'Kaydet'), el('button',{class:'btn ghost',type:'button',onclick:()=>f.hidden=true},'Vazgeç')));
+    f.hidden = false;
+  };
+  $('site-form').addEventListener('submit', async e => {
+    e.preventDefault(); if ($('pw-cur')) return; const data = {};
+    for (const [k] of SITE_F) data[k] = $('site-'+k).value.trim();
+    if (!state.db) return;
+    try { await state.db.doc('settings/site').set({...data, updatedAt:new Date().toISOString()}); $('site-form').hidden = true; toast('Site bilgileri kaydedildi'); }
+    catch(err){ toast('Kaydedilemedi'); }
+  });
+
+  /* ---------- overview ---------- */
+  function renderOzet(){
+    const m = $('ozet-ay').value || thisMonth();
+    const inM = state.tx.filter(t => (t.date||'').startsWith(m));
+    const gelir = inM.filter(t=>t.type!=='gider'), gider = inM.filter(t=>t.type==='gider');
+    const g = gelir.reduce((s,t)=>s+t.amount,0), c = gider.reduce((s,t)=>s+t.amount,0);
+    $('k-gelir').textContent = money(g); $('k-gelir-n').textContent = gelir.length+' işlem';
+    $('k-gider').textContent = money(c); $('k-gider-n').textContent = gider.length+' kayıt';
+    $('k-net').textContent = money(g-c); $('k-net').className = (g-c)<0?'neg':(g-c)>0?'pos':'';
+    // ad spend: campaigns overlapping the month
+    const ms = m+'-01', me = m+'-31';
+    const ads = state.ads.filter(a => (a.start||'') <= me && (!a.end || a.end >= ms));
+    $('k-reklam').textContent = money(ads.reduce((s,a)=>s+(Number(a.spend)||0),0));
+    $('k-reklam-n').textContent = 'Gelen mesaj/arama: '+N.format(ads.reduce((s,a)=>s+(Number(a.contacts)||0),0));
+    // ranking
+    const by = {}; for (const t of gelir) { const k = t.service || 'Diğer'; by[k] = (by[k]||{n:0,sum:0}); by[k].n++; by[k].sum += t.amount; }
+    const list = Object.entries(by).sort((a,b)=>b[1].sum-a[1].sum).slice(0,6); const mx = list[0]?.[1].sum || 1;
+    const r = $('rank'); r.replaceChildren();
+    if (!list.length) r.append(el('li',{style:'color:var(--muted);display:block'},'Bu ay henüz gelir kaydı yok.'));
+    for (const [name,v] of list) { const tr = el('div',{class:'track'}, el('i',{style:'width:'+Math.max(3,v.sum/mx*100)+'%'})); r.append(el('li',{}, el('span',{}, name+' · '+v.n+' kez'), el('b',{class:'num',style:'font-variant-numeric:tabular-nums'}, money(v.sum)), tr)); }
+    drawChart(m);
+  }
+  function drawChart(m){
+    const [y,mo] = m.split('-').map(Number); const months = [];
+    for (let i=5;i>=0;i--){ const d = new Date(y, mo-1-i, 1); months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'), label:MONTHS[d.getMonth()]}); }
+    for (const mm of months){ const t = state.tx.filter(x=>(x.date||'').startsWith(mm.key)); mm.in = t.filter(x=>x.type!=='gider').reduce((s,x)=>s+x.amount,0); mm.out = t.filter(x=>x.type==='gider').reduce((s,x)=>s+x.amount,0); }
+    const W=560,H=220,L=56,B=26,T=12; const max = Math.max(1000,...months.map(x=>Math.max(x.in,x.out)));
+    const step = niceStep(max/4); const top = Math.ceil(max/step)*step; const sy = v => T + (H-T-B)*(1 - v/top);
+    const gw = (W-L-8)/months.length, bw = Math.min(22, gw/3);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 6 ayın gelir ve giderleri">`;
+    for (let v=0; v<=top+1e-9; v+=step){ s += `<line x1="${L}" x2="${W-4}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L-8}" y="${sy(v)+4}" text-anchor="end">${compact(v)}</text>`; }
+    months.forEach((mm,i)=>{ const cx = L + gw*i + gw/2;
+      s += `<rect x="${cx-bw-2}" y="${sy(mm.in)}" width="${bw}" height="${sy(0)-sy(mm.in)}" rx="3" fill="var(--good)"><title>${mm.label} gelir ${money(mm.in)}</title></rect>`;
+      s += `<rect x="${cx+2}" y="${sy(mm.out)}" width="${bw}" height="${sy(0)-sy(mm.out)}" rx="3" fill="var(--bad)"><title>${mm.label} gider ${money(mm.out)}</title></rect>`;
+      s += `<text x="${cx}" y="${H-8}" text-anchor="middle"${mm.key===m?' style="fill:var(--ink);font-weight:700"':''}>${mm.label}</text>`; });
+    $('chart').innerHTML = s + '</svg>';
+  }
+  function niceStep(x){ const p = Math.pow(10, Math.floor(Math.log10(x||1))); const f = x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
+  function compact(v){ return v>=1000 ? N.format(Math.round(v/100)/10)+'B' : N.format(v); }
+  $('ozet-ay').addEventListener('input', () => { renderOzet(); renderOzetExtra(); });
+
+
+  /* ---------- randevular ---------- */
+  let pendingRv = null;
+  const RV_DURUM = ['Yeni','Arandı','Onaylandı','Geldi','İptal'];
+  const RV_CLASS = {'Yeni':'st-yeni','Arandı':'st-mid','Onaylandı':'st-ok','Geldi':'st-ok','İptal':'st-off'};
+  const isOpen = r => ['Yeni','Arandı','Onaylandı'].includes(r.durum || 'Yeni');
+  const tsDate = c => c && c.toDate ? c.toDate() : (c ? new Date(c) : null);
+  const fmtTs = d => d ? d.toLocaleString('tr-TR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
+  function waNum(p){ let d = String(p||'').replace(/\D/g,''); if (d.startsWith('90') && d.length === 12) return d; if (d.startsWith('0')) d = d.slice(1); return d.length === 10 ? '90' + d : d; }
+  const waLink = (phone, msg) => 'https://wa.me/' + waNum(phone) + '?text=' + encodeURIComponent(msg);
+  async function setRvStatus(id, durum){
+    if (!state.db) return;
+    try { await state.db.collection('randevular').doc(id).update({durum, updatedAt:new Date().toISOString()}); toast('Durum: ' + durum); }
+    catch(e){ toast('Durum kaydedilemedi'); }
+  }
+  function matchService(h, tur){
+    const s = String(h||'').toLocaleLowerCase('tr');
+    const find = re => (state.svc.find(x => re.test(x.name.toLocaleLowerCase('tr'))) || {}).name;
+    if (s.includes('tıraş')) return (tur === 'Kedi' ? find(/kedi/) : find(/köpek tıraş/)) || h;
+    if (s.includes('yıkama')) return find(/yıkama/) || h;
+    if (s.includes('otel')) return find(/otel/) || h;
+    if (s.includes('mama')) return find(/mama/) || h;
+    return h || '';
+  }
+  function rvToTx(r){
+    location.hash = 'islemler';
+    openTx(null);
+    $('tx-customer').value = r.ad || ''; $('tx-phone').value = r.telefon || '';
+    $('tx-pet').value = [r.tur, r.irk].filter(Boolean).join(', ');
+    $('tx-service').value = matchService(r.hizmet, r.tur); $('tx-source').value = 'Web sitesi';
+    $('tx-note').value = r.not || '';
+    $('tx-service').dispatchEvent(new Event('change'));
+    pendingRv = r.id; $('tx-amount').focus();
+  }
+  function renderRv(){
+    const list = [...state.rv].sort((a,b) => (tsDate(b.createdAt)||0) - (tsDate(a.createdAt)||0));
+    const nNew = list.filter(r => (r.durum||'Yeni') === 'Yeni').length;
+    $('rv-badge').textContent = nNew; $('rv-badge').hidden = !nNew;
+    const f = $('rv-filter').value;
+    const rows = list.filter(r => f === 'acik' ? isOpen(r) : f === 'hepsi' ? true : (r.durum||'Yeni') === f);
+    const box = $('rv-list'); box.replaceChildren();
+    if (!rows.length) { box.append(el('div',{class:'empty-box'}, state.rv.length ? 'Bu filtrede talep yok.' : 'Henüz randevu talebi yok. Sitedeki formdan gelen talepler burada görünecek.')); return; }
+    for (const r of rows) {
+      const d = r.durum || 'Yeni';
+      const sel = el('select',{'aria-label':'Durum','data-write':''}); for (const o of RV_DURUM) { const op = el('option',{value:o},o); if (o === d) op.selected = true; sel.append(op); }
+      sel.disabled = !state.canWrite; sel.addEventListener('change', () => setRvStatus(r.id, sel.value));
+      const msg = 'Merhaba ' + (r.ad||'').split(' ')[0] + ', Luna Pet Kuaför’den yazıyorum. ' + (r.hizmet ? r.hizmet.toLocaleLowerCase('tr') + ' için ' : '') + 'randevu talebinizi aldık. Size uygun saati birlikte belirleyelim.';
+      const conv = el('button',{class:'btn small',type:'button','data-write':'',onclick:()=>rvToTx(r)},'İşleme çevir'); conv.disabled = !state.canWrite;
+      box.append(el('article',{class:'card' + (d === 'Yeni' ? ' hot' : '')},
+        el('div',{class:'card-top'}, el('b',{}, r.ad || 'İsimsiz'), el('span',{class:'pill ' + (RV_CLASS[d]||'st-mid')}, d), el('span',{class:'sp'}), el('span',{class:'meta'}, fmtTs(tsDate(r.createdAt)))),
+        el('div',{class:'meta'}, [r.telefon, [r.tur, r.irk].filter(Boolean).join(', '), r.hizmet].filter(Boolean).join(' · ')),
+        r.gun ? el('div',{class:'meta'}, 'İstediği gün: ' + fmtDate(r.gun)) : '',
+        r.not ? el('p',{}, r.not) : '',
+        el('div',{class:'acts'}, sel,
+          el('a',{class:'btn small',href:waLink(r.telefon, msg),target:'_blank',rel:'noopener'},'WhatsApp'),
+          el('a',{class:'btn ghost small',href:'tel:+' + waNum(r.telefon)},'Ara'),
+          conv, delBtn('randevular', r.id))));
+    }
+  }
+  $('rv-filter').addEventListener('input', renderRv);
+
+  /* ---------- müşteriler ---------- */
+  const GROOM = /tıraş|tiraş|traş|bakım|yıkama|kuaför|fön|kesim/i;
+  function customers(){
+    const map = new Map();
+    for (const t of state.tx) {
+      if (t.type === 'gider') continue;
+      const key = (t.phone ? waNum(t.phone) : '') || (t.customer||'').trim().toLocaleLowerCase('tr');
+      if (!key) continue;
+      let c = map.get(key);
+      if (!c) { c = {key, name:'', phone:'', pet:'', visits:0, total:0, last:'', lastGroom:''}; map.set(key, c); }
+      c.visits++; c.total += t.amount;
+      if ((t.date||'') >= c.last) { c.last = t.date || c.last; if (t.customer) c.name = t.customer; if (t.phone) c.phone = t.phone; if (t.pet) c.pet = t.pet; }
+      if (!c.name && t.customer) c.name = t.customer; if (!c.pet && t.pet) c.pet = t.pet;
+      if (GROOM.test(t.service||'') && (t.date||'') > c.lastGroom) c.lastGroom = t.date;
+    }
+    const now = Date.now();
+    return [...map.values()].map(c => {
+      c.days = c.lastGroom ? Math.floor((now - new Date(c.lastGroom + 'T12:00:00')) / 864e5) : null;
+      c.due = c.days != null && c.days > 35; return c;
+    }).sort((a,b) => (b.due - a.due) || (b.due ? b.days - a.days : (b.last||'').localeCompare(a.last||'')));
+  }
+  function renderMus(){
+    const all = customers();
+    $('k-bakim').textContent = all.filter(c => c.due).length;
+    const q = $('mus-search').value.trim().toLocaleLowerCase('tr');
+    const rows = all.filter(c => !q || [c.name, c.phone, c.pet].join(' ').toLocaleLowerCase('tr').includes(q));
+    const box = $('mus-list'); box.replaceChildren();
+    if (!rows.length) { box.append(el('div',{class:'empty-box'}, all.length ? 'Aramaya uyan müşteri yok.' : 'Henüz müşteri yok. Kasaya müşteri adı ve telefonuyla gelir kaydı girdikçe burada listelenir.')); return; }
+    for (const c of rows) {
+      const petName = (c.pet.split(',').pop() || '').trim() || 'dostunuz';
+      const weeks = c.days != null ? Math.floor(c.days / 7) : null;
+      const msg = 'Merhaba ' + (c.name||'').split(' ')[0] + ', ' + petName + ' için bakım zamanı geldi' + (weeks ? ' (son bakımından bu yana ' + weeks + ' hafta geçti)' : '') + '. Size uygun bir gün için randevu oluşturalım mı? Luna Pet Kuaför';
+      box.append(el('article',{class:'card' + (c.due ? ' hot' : '')},
+        el('div',{class:'card-top'}, el('b',{}, c.name || c.phone || 'İsimsiz'), c.due ? el('span',{class:'pill due'}, 'Bakım zamanı geldi') : '', el('span',{class:'sp'}), el('span',{class:'meta'}, money(c.total))),
+        el('div',{class:'meta'}, [c.phone, c.pet].filter(Boolean).join(' · ')),
+        el('div',{class:'meta'}, 'Son ziyaret: ' + fmtDate(c.last) + ' · ' + c.visits + ' ziyaret' + (c.days != null ? ' · son bakım ' + c.days + ' gün önce' : '')),
+        c.phone ? el('div',{class:'acts'},
+          el('a',{class:'btn small' + (c.due ? '' : ' ghost'),href:waLink(c.phone, msg),target:'_blank',rel:'noopener'}, c.due ? 'Hatırlatma gönder' : 'WhatsApp'),
+          el('a',{class:'btn ghost small',href:'tel:+' + waNum(c.phone)},'Ara')) : ''));
+    }
+  }
+  $('mus-search').addEventListener('input', renderMus);
+
+  /* ---------- özet ekleri ---------- */
+  function renderOzetExtra(){
+    const td = today();
+    const dayKey = d => d ? d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') : '';
+    $('k-rv-bugun').textContent = state.rv.filter(r => dayKey(tsDate(r.createdAt)) === td).length;
+    $('k-rv-bekleyen').textContent = state.rv.filter(r => (r.durum||'Yeni') === 'Yeni').length;
+    const m = $('ozet-ay').value || thisMonth();
+    const [y, mo] = m.split('-').map(Number); const pd = new Date(y, mo - 2, 1);
+    const pm = pd.getFullYear() + '-' + String(pd.getMonth()+1).padStart(2,'0');
+    const inc = key => state.tx.filter(t => t.type !== 'gider' && (t.date||'').startsWith(key)).reduce((s,t) => s + t.amount, 0);
+    const cur = inc(m), prev = inc(pm);
+    if (prev > 0) { const pct = Math.round((cur - prev) / prev * 100); $('k-degisim').textContent = (pct > 0 ? '+' : pct < 0 ? '−' : '') + '%' + N.format(Math.abs(pct)); $('k-degisim').className = pct < 0 ? 'neg' : pct > 0 ? 'pos' : ''; $('k-degisim-n').textContent = 'Geçen ay ' + money(prev); }
+    else { $('k-degisim').textContent = '—'; $('k-degisim').className = ''; $('k-degisim-n').textContent = 'Geçen ay gelir kaydı yok'; }
+    const by = {};
+    for (const t of state.tx) if (t.type !== 'gider' && (t.date||'').startsWith(m)) { const k = t.source || 'Bilinmiyor'; by[k] = by[k] || {n:0, sum:0}; by[k].n++; by[k].sum += t.amount; }
+    const list = Object.entries(by).sort((a,b) => b[1].n - a[1].n); const total = list.reduce((s,[,v]) => s + v.n, 0) || 1;
+    const r = $('src-rank'); r.replaceChildren();
+    if (!list.length) r.append(el('li',{style:'color:var(--muted);display:block'},'Bu ay henüz gelir kaydı yok.'));
+    for (const [name, v] of list) r.append(el('li',{}, el('span',{}, name), el('b',{style:'font-variant-numeric:tabular-nums'}, v.n + ' kişi · %' + Math.round(v.n/total*100)), el('div',{class:'track'}, el('i',{style:'width:' + Math.max(3, v.n/total*100) + '%'}))));
+  }
+
+  function renderAll(){ renderOzet(); renderOzetExtra(); renderRv(); renderTx(); renderMus(); renderSvc(); renderAds(); renderSite(); }
+  renderAll();
+
+  /* ---------- login + connect (Firebase) ---------- */
+  const DOMAIN = 'lunapetkuafor.com';
+  const toEmail = v => { v = v.trim().toLocaleLowerCase('tr'); return v.includes('@') ? v : v + '@' + DOMAIN; };
+  firebase.initializeApp({
+    apiKey: "AIzaSyBZI1zPmO21petUvwJhf5asDmQcE0S7nyE",
+    authDomain: "luna-pet-kuafor.firebaseapp.com",
+    projectId: "luna-pet-kuafor",
+    storageBucket: "luna-pet-kuafor.firebasestorage.app",
+    messagingSenderId: "916619421345",
+    appId: "1:916619421345:web:77f6a3829ebf80e7df32e0"
+  });
+  const auth = firebase.auth();
+  const fdb = firebase.firestore();
+  auth.languageCode = 'tr';
+  let unsubs = [];
+
+  const SEED_SERVICES = [
+    ['kopek-tiras','Köpek tıraşı ve bakım','Köpek bakımı','1,5 - 3 saat','Irk ve tüy durumuna göre',1],
+    ['kopek-yikama','Köpek yıkama ve fön','Köpek bakımı','','',2],
+    ['kedi-tiras','Kedi tıraşı ve bakım','Kedi bakımı','','',3],
+    ['tirnak-kulak','Tırnak ve kulak bakımı','Köpek bakımı','','',4],
+    ['pet-otel','Pet otel (günlük)','Pet otel','1 gün','',5],
+    ['alo-mama','Alo Mama teslimat','Alo Mama','','Aliağa içi',6]];
+  const SEED_SITE = {businessName:'Luna Petshop & Pet Kuaför', owner:'Toprak Keleş', phone:'0555 065 58 35',
+    address:'Kazım Dirik Mah., Namık Kemal Cd. No:26/B, 35800 Aliağa / İzmir', hours:'Pazartesi - Cumartesi 09.00 - 21.00, Pazar 09.00 - 17.00',
+    domain:'lunapetkuafor.com', domainRenewal:'12.11.2027 (Namecheap, otomatik yenileme açık olmalı)', registrar:'Namecheap',
+    hosting:'GitHub Pages (ücretsiz), randevu formu Firebase', instagram:'@lunapetkuafor', googleRating:'5,0 (29 yorum, 16.11.2026)',
+    notes:'Site haritası Google Search Console’a gönderildi (16.11.2026). Randevu formu talepleri Firebase > Firestore > randevular bölümünde (ve bu sayfada).'};
+  async function seedIfEmpty(){
+    try {
+      const s = await fdb.doc('settings/site').get();
+      if (s.exists) return;
+      const b = fdb.batch();
+      b.set(fdb.doc('settings/site'), {...SEED_SITE, updatedAt:new Date().toISOString()});
+      for (const [id,name,category,duration,note,order] of SEED_SERVICES) b.set(fdb.collection('services').doc(id), {name,category,duration,min:null,max:null,note,order,updatedAt:new Date().toISOString()});
+      await b.commit();
+    } catch(e) { /* ilk kurulum yapılamadıysa panel boş açılır */ }
+  }
+
+  function startData(){
+    state.db = fdb; state.canWrite = true; applyWrite();
+    const timer = setTimeout(() => status('Veriler yüklenemedi. İnternet bağlantınızı kontrol edin.'), 10000);
+    const ok = () => { clearTimeout(timer); status(''); };
+    const fail = e => { clearTimeout(timer); status(e && e.code==='permission-denied' ? 'Bu hesabın panele erişim izni yok.' : 'Veriler yüklenemedi. Sayfayı yenileyin.'); };
+    const sub = (col, key, map) => fdb.collection(col).onSnapshot(snap => { state[key] = snap.docs.map(d => ({id:d.id, ...map(d.data())})); ok(); renderAll(); }, fail);
+    unsubs = [
+      sub('transactions','tx', d => ({...d, amount:Number(d.amount)||0})),
+      sub('services','svc', d => d),
+      sub('ads','ads', d => d),
+      sub('randevular','rv', d => d),
+      fdb.doc('settings/site').onSnapshot(s => { state.site = s.exists ? s.data() : null; renderSite(); }, fail)
+    ];
+  }
+
+  const ERR = {
+    'auth/invalid-credential':'Kullanıcı adı veya şifre hatalı.',
+    'auth/wrong-password':'Kullanıcı adı veya şifre hatalı.',
+    'auth/invalid-email':'Kullanıcı adını kontrol edin.',
+    'auth/too-many-requests':'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.',
+    'auth/network-request-failed':'İnternet bağlantısı yok gibi görünüyor.',
+    'auth/weak-password':'Şifre en az 6 karakter olmalı.'
+  };
+  $('login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = toEmail($('l-id').value), pw = $('l-pw').value;
+    $('l-err').hidden = true; $('l-btn').disabled = true; $('l-btn').textContent = 'Giriş yapılıyor...';
+    try {
+      await auth.signInWithEmailAndPassword(email, pw);
+    } catch (err) {
+      let code = err && err.code;
+      // İlk giriş: hesap yoksa bu kullanıcı adı için bir kez oluşturulur
+      if ((code === 'auth/invalid-credential' || code === 'auth/user-not-found') && email === 'lunapetkuafor@' + DOMAIN) {
+        try { await auth.createUserWithEmailAndPassword(email, pw); code = null; }
+        catch (err2) { code = err2.code === 'auth/email-already-in-use' ? 'auth/invalid-credential' : err2.code; }
+      }
+      if (code) { $('l-err').textContent = ERR[code] || 'Giriş yapılamadı. Tekrar deneyin.'; $('l-err').hidden = false; }
+    }
+    $('l-btn').disabled = false; $('l-btn').textContent = 'Giriş yap';
+  });
+
+  function renderWho(u){
+    const out = el('button',{class:'btn ghost small',type:'button',onclick:()=>auth.signOut()},'Çıkış yap');
+    const pw = el('button',{class:'btn ghost small',type:'button',onclick:openPw},'Şifre değiştir');
+    $('who').replaceChildren(document.createTextNode('Giriş: ' + u.email.split('@')[0]), pw, out);
+  }
+  function openPw(){
+    location.hash = 'site';
+    const f = $('site-form'); f.replaceChildren();
+    const cur = el('input',{id:'pw-cur',type:'password',autocomplete:'current-password',required:''});
+    const nw = el('input',{id:'pw-new',type:'password',autocomplete:'new-password',minlength:'6',required:''});
+    f.append(el('label',{class:'w2'},'Mevcut şifre',cur), el('label',{class:'w2'},'Yeni şifre (en az 6 karakter)',nw),
+      el('div',{class:'row'}, el('button',{class:'btn',type:'submit'},'Şifreyi değiştir'), el('button',{class:'btn ghost',type:'button',onclick:()=>{f.hidden=true;f.onsubmit=null;}},'Vazgeç')));
+    f.onsubmit = async ev => {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      const u = auth.currentUser;
+      try {
+        await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, cur.value));
+        await u.updatePassword(nw.value);
+        f.hidden = true; f.onsubmit = null; toast('Şifre değiştirildi');
+      } catch (err) { toast(ERR[err.code] || 'Şifre değiştirilemedi'); }
+    };
+    f.hidden = false; cur.focus();
+  }
+
+  auth.onAuthStateChanged(async u => {
+    unsubs.forEach(f => f()); unsubs = [];
+    if (u) {
+      $('login').hidden = true; $('app').hidden = false; renderWho(u);
+      await seedIfEmpty(); startData();
+    } else {
+      $('app').hidden = true; $('login').hidden = false;
+      state.tx = []; state.svc = []; state.ads = []; state.rv = []; state.site = null; state.db = null; renderAll();
+      $('l-pw').value = '';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

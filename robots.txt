@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tesekkurler.html
+Disallow: /yonetim/
+
+Sitemap: https://lunapetkuafor.com/sitemap.xml
